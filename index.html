@@ -11,6 +11,10 @@ button[aria-pressed=true]{background:#10445a;color:white}article{background:whit
 h2{font-size:20px;margin:0;color:#006a63}p{margin:10px 0 0}article:last-child{border-left:5px solid #bd4831}
 </style>
 <header><strong>ALTOVISIO SOLUTIONS</strong><h1>Email follow-up calls</h1>Ask permission. Listen for a problem. Offer a 15-minute consultation if it fits.</header>
+<div style="background:white;padding:16px;border-radius:14px">
+<label for="lead"><b>Lead’s preferred name</b></label>
+<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><input id="lead" style="margin:0;min-width:0" placeholder="First name or preferred form of address" maxlength="60" autocomplete="off" spellcheck="false"><button id="reset" style="white-space:nowrap">Next lead</button></div>
+<small>Optional · Only used on this page. Choose Next lead to clear the name and search.</small></div>
 <nav><input type="search" aria-label="Search all scripts" placeholder="Search all scripts, e.g. budget, CRM or busy">
 <button>Call flow</button><button>17 objections</button><button>Call support</button></nav>
 <main></main>
@@ -22,14 +26,14 @@ const sections=[
  ],
  [
   "Opening",
-  "Hi [Name], this is Mark from Altovisio Solutions. I’m calling about an email we sent on handling new customer inquiries. Have you got 30 seconds?",
+  "Hi [Name], this is Mark from Altovisio Solutions. I’m calling about an email we sent on handling new customer inquiries. Is now a good time for a quick question?",
   "If yes — We help teams respond to leads and keep track of follow-ups. What usually happens when an inquiry comes in after hours?",
   "If they don’t remember — No problem. I can give you the short version, or we can leave it here."
  ],
  [
   "Discovery",
   "Pick one question, then listen. Where does follow-up usually slow down? Who owns the next step? How often does that happen? What have you tried so far?",
-  "Reflect back — So when [situation] happens, your team has to [task], and that causes [impact]. Did I get that right?"
+  "Reflect back — [Lead], let me make sure I understood. When [situation] happens, your team has to [task], and that causes [impact]. Did I get that right?"
  ],
  [
   "Match the solution",
@@ -40,7 +44,7 @@ const sections=[
  ],
  [
   "Book a consultation",
-  "Would a free 15-minute call be useful? We could map out [problem] and identify one change worth testing. I have [time A] or [time B] in [time zone]. Does either work?",
+  "Thanks for explaining that[Thanks]. Would a free 15-minute call be useful? We could map out [problem] and identify one change worth testing. I have [time A] or [time B] in [time zone]. Does either work?",
   "Verify availability first. Confirm the date, time zone, attendees and email. Check that the appointment appears in GHL before marking it booked."
  ],
  [
@@ -134,15 +138,26 @@ const sections=[
   "Note template — Outcome / current process / pain point / requested action / owner / due date and time zone / contact preferences."
  ]
 ]
-const field=document.querySelector('input'), buttons=[...document.querySelectorAll('button')],main=document.querySelector('main')
+const field=document.querySelector('nav input'), buttons=[...document.querySelectorAll('nav button')],main=document.querySelector('main')
+const lead=document.getElementById('lead')
+function personalize(s){
+ const name=lead.value.trim().replace(/\s+/g,' ')
+ return s.replace(/Hi \[Name\]|\[Lead\], let|\[Thanks\]/g,token=>{
+ if(token==='Hi [Name]')return name?'Hi '+name:'Hello'
+ if(token==='[Thanks]')return name?', '+name:''
+ return name?name+', let':'Let'
+ })
+}
+let currentGroup=0
 function render(group){
+ currentGroup=group
  const q=field.value.trim().toLowerCase()
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===group))
  main.replaceChildren()
  sections.forEach(([title,...lines],i)=>{
  if(q?![title,...lines].join(' ').toLowerCase().includes(q):group!==(i<5?0:i<22?1:2))return
  const card=document.createElement('article')
- ;[title,...lines].forEach((s,j)=>{const el=document.createElement(j?'p':'h2');el.textContent=s;card.append(el)})
+ ;[title,...lines].forEach((s,j)=>{const el=document.createElement(j?'p':'h2');el.textContent=personalize(s);card.append(el)})
  main.append(card)
  })
  if(!main.children.length) main.textContent='No matches. Try a shorter keyword.'
@@ -150,5 +165,13 @@ function render(group){
 }
 buttons.forEach((b,i)=>b.onclick=()=>{field.value='';render(i)})
 field.oninput=()=>render(field.value.trim()?-1:0)
+lead.oninput=()=>render(currentGroup)
+function clearLead(){
+ lead.value=''
+ field.value=''
+ render(0)
+}
+document.getElementById('reset').onclick=()=>{clearLead();lead.focus()}
+window.addEventListener('pageshow',clearLead)
 render(0)
 </script></html>
