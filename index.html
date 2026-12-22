@@ -1,57 +1,27 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Altovisio | Call guide</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Altovisio • Live call guide</title>
 <style>
-body{margin:auto;max-width:840px;background:#eff4f6;color:#122e42;font:17px/1.55 system-ui;padding:0 4% 10vh}
-header{padding:22px 0 12px}strong{color:#006a63;letter-spacing:2px;font-size:14px}
-h1{margin:5px 0;font-size:clamp(26px,5vw,38px)}nav{position:sticky;top:0;background:#eff4f6;padding:10px 0;display:flex;flex-wrap:wrap;gap:5px}
-input,button,select{font:inherit;border:1px solid #bdcdd3;border-radius:9px;background:white;padding:10px;color:inherit}
-input,select{width:100%;box-sizing:border-box}button{cursor:pointer;font-size:15px;flex:1;padding:9px 4px}
-button[aria-pressed=true],#reset{background:#10445a;color:white}.card,section{background:white;border-radius:14px;margin:10px 0;padding:18px;border:1px solid #dae4ea}
-h2{font-size:20px;margin:0;color:#006a63}p{margin:10px 0 0}.card.stop{border-left:5px solid #bd4831}
-label{font-weight:600;font-size:15px}section{display:grid;gap:10px;grid-template-columns:1fr 1fr;align-items:end}label{min-width:0}select,input{font-size:16px}small{color:#486073}b{color:#10445a}.card.open{border-left:5px solid #008477}
-@media(max-width:620px){section{grid-template-columns:1fr;padding:12px}button{font-size:13px}.card{padding:14px}}
-.card{overflow-wrap:anywhere}.card.open p:first-of-type{font-size:19px} .card[hidden]{display:none}</style>
-<header><strong>ALTOVISIO SOLUTIONS</strong><h1>Business call guide</h1>Ask permission. Listen for a problem. Offer a 15-minute consultation if it fits.</header>
+*{box-sizing:border-box}body{margin:0 auto;padding:20px 14px 60px;max-width:800px;background:#eff5f5;color:#14384b;font:16px/1.5 system-ui}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong,h2{font-size:13px;letter-spacing:1.6px;color:#00726b;text-transform:uppercase}h1{font-size:26px;margin:0}section,article{background:white;border:1px solid #d4e4e6;border-radius:16px;padding:18px;margin:14px 0}section,#choices,#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{font-size:14px;font-weight:600}button,input,select{font:inherit;font-size:16px;color:inherit;padding:11px;border:1px solid #bcd1d6;border-radius:10px;background:white;max-width:100%}select,input{display:block;width:100%;margin-top:4px}button,summary{cursor:pointer;font-weight:600}button:hover,button:focus-visible{background:#dcf4ef}button:disabled{opacity:.45}#choices button,#list button{text-align:left}#choices button:first-child{background:#006963;color:white}#choices button:first-child:hover{background:#00504c}#say{font-size:clamp(20px,3vw,24px);line-height:1.45;margin:12px 0 18px;overflow-wrap:anywhere}small,#hint{color:#526a79}#hint:empty,[hidden]{display:none!important}#stop{color:#a12d22}details,nav{margin:12px 0}#list{margin-top:10px}h2{margin:0}#choices{margin-top:10px}nav button{flex:auto;font-size:14px}article{border-top:5px solid #00726b}summary{padding:8px} @media(max-width:540px){section{padding:12px}#choices,#list{grid-template-columns:1fr}label:nth-child(n+3){grid-column:1/-1}nav{gap:4px}nav button{padding:9px 6px}}
+</style>
+<header><div><strong>Altovisio Solutions</strong><h1>Live call guide</h1></div><button id="next">Next lead</button></header>
 <section>
-<label>Owner or manager<select id="mode"><option>Name unknown</option><option>I know their name</option></select></label>
-<label>Call type<select id="type"><option>First call</option><option>Email follow-up</option></select></label>
-<label id="person" hidden>Preferred name<input id="lead" autocomplete="off" maxlength="60" placeholder="First name"></label>
-<label>Business name (optional)<input id="biz" autocomplete="off" maxlength="100" placeholder="Company or practice"></label>
-<button id="reset">Next lead</button>
+<label>Contact<select id="mode"><option>Name unknown</option><option>Name known</option></select></label>
+<label>Call type<select id="kind"><option>First call</option><option>Email follow-up</option></select></label>
+<label id="person" hidden>Owner or manager<input id="lead" placeholder="Preferred name" autocomplete="off" maxlength="60"></label>
+<label>Business<input id="biz" placeholder="Optional" autocomplete="off" maxlength="110"></label>
+<label>Service focus<select id="topic"><option>General business solutions</option></select></label>
 </section>
-<small>Names stay on this page. Next lead clears names and search, and keeps the call type.</small>
-<nav><input type="search" id="find" aria-label="Search all scripts" placeholder="Search scripts, e.g. busy, transfer or CRM">
-<button>Call flow</button><button>17 objections</button><button>Call support</button></nav>
-<main><div class="card"><h2>Before dialing</h2><p>Check replies, appointments, opt-outs and call eligibility. Skip anyone who declined. A click can be automated. Never imply they requested a call. Log outcomes in GHL only.</p></div>
-<div class="card open"><h2>Front desk or gatekeeper</h2><p>Hi, this is Mark from Altovisio Solutions. Who handles follow-up on new customer inquiries? Would that be the owner, a manager, or someone else?</p><p>What’s this about? — It’s a sales call. We help businesses follow up on missed calls and website inquiries. Could you connect me with the person who handles that?</p><p>They offer a transfer — Thank you. May I ask who I’ll be speaking with?</p><p>They’re unavailable — Is there a good time to call back? Who should I ask for?</p><p>They can’t share a name — No problem. Is there a general inbox where I can send a short example?</p><p>They decline — Understood. Thanks for your time. Have a good day.</p></div>
-<div class="card"><h2>Owner or manager • direct or after transfer</h2><p>Hi, this is Mark from Altovisio Solutions. We help businesses follow up on missed calls and website inquiries. Is now a good time for a quick question?</p><p>They handle it themselves — Thanks for letting me know. May I ask how you handle inquiries that come in after hours?</p><p>If yes — What usually happens when someone contacts you after hours?</p><p>Short version — Say someone requests an appointment online after hours. We can send an acknowledgment right away and put the request in your CRM for your team to review in the morning. How do you handle those requests today?</p><p>If they decline — Of course. Thanks for your time. Have a good day.</p></div>
-<div class="card"><h2>Discovery</h2><p>Pick one question, then listen. Where does follow-up usually slow down? Who owns the next step? How often does that happen? What have you tried so far?</p><p>Reflect back — Let me make sure I understood. When [situation] happens, your team has to [task], and that causes [impact]. Did I get that right?</p></div>
-<div class="card"><h2>Match the solution</h2><p>Missed inquiries — We could test an acknowledgment and assign someone to follow up the next morning. Would that help?</p><p>No-shows — We could add reminders and a rescheduling option. What do you send today?</p><p>Duplicate work — We could check whether your form can update the CRM directly. Which tools are involved?</p><p>Workload — We could separate routine tasks from the ones that need a person. Would help from a virtual assistant make sense for those?</p></div>
-<div class="card"><h2>Book a consultation</h2><p>Thanks for explaining that. Would a free 15-minute call be useful? We could map out [problem] and identify one change worth testing. I have [time A] or [time B] in [time zone]. Does either work?</p><p>Verify availability first. Confirm the date, time zone, attendees and email. Check that the appointment appears in GHL before marking it booked.</p></div>
-<div class="card"><h2>Not interested</h2><p>Understood. Thanks for your time. Have a good day.</p><p>End the pitch. Mark Not interested and stop this calling sequence.</p></div>
-<div class="card"><h2>Already have a provider</h2><p>Glad you have support. Is there anything you’d still like to improve, or are you happy with how it works?</p></div>
-<div class="card"><h2>Already have a CRM or GHL</h2><p>Great. When a new lead comes in, does your CRM handle the next step automatically or does someone have to assign it?</p></div>
-<div class="card"><h2>Already using AI</h2><p>Which tasks does it handle well? Is there anything your team still has to do by hand?</p></div>
-<div class="card"><h2>How much does it cost?</h2><p>Some starter services begin at $49.99. I’d need to check the scope before quoting your setup. Which task would you want covered first?</p><p>Verify current pricing and eligible services before quoting. Separate setup fees from recurring costs.</p></div>
-<div class="card"><h2>Too expensive</h2><p>I hear you. Is it the setup fee or the ongoing cost that concerns you? We could look at the cost of solving just one issue.</p></div>
-<div class="card"><h2>No budget</h2><p>Understood. Would you prefer I check back at a particular time or leave it here?</p></div>
-<div class="card"><h2>Just email me</h2><p>Of course. Would a short example of lead follow-up or appointment reminders be more useful?</p><p>Confirm the address and ask whether they want a follow-up. Send only what they requested.</p></div>
-<div class="card"><h2>Busy right now</h2><p>Of course. Is there a better time, or should I let you go?</p><p>If invited back, confirm the time zone and create a callback task.</p></div>
-<div class="card"><h2>No need for automation</h2><p>Sounds like you’ve got it covered. Thanks for taking my call.</p></div>
-<div class="card"><h2>We’re too small</h2><p>What takes the most time in a typical week? If it’s only a few minutes, setting up a system may not be worthwhile.</p></div>
-<div class="card"><h2>Tried it before and it failed</h2><p>That sounds frustrating. What went wrong last time?</p><p>Listen before suggesting a small test with a clear success measure.</p></div>
-<div class="card"><h2>Don’t trust AI</h2><p>That’s understandable. Would a simple reminder for your staff help if a person still reviewed every customer message?</p></div>
-<div class="card"><h2>Ask my partner</h2><p>What would your partner want to know? I can send a summary or we can include you both on a short call.</p></div>
-<div class="card"><h2>Guarantee results?</h2><p>We can agree on what we’ll build and how we’ll test it. I can’t promise a specific revenue result. Which outcome matters most to you?</p></div>
-<div class="card"><h2>Where did you get my number?</h2><p>Let me check the source in our records so I can answer accurately.</p><p>Give only the verified source. If unknown, say so and pause outreach pending review.</p></div>
-<div class="card stop"><h2>Remove me / Do not call</h2><p>Understood. I’ll record that now. Thank you for your time.</p><p>End the call immediately. Apply the requested DND settings in GHL, stop affected outreach and cancel pending call tasks. No rebuttal.</p></div>
-<div class="card"><h2>Voicemail</h2><p>Hi, this is Mark from Altovisio Solutions. We help businesses follow up on missed calls and website inquiries. If that’s something you’re working on, you can reach me at [number]. Again, that’s [number]. Thanks.</p></div>
-<div class="card"><h2>Log the outcome in GHL</h2><p>No answer or voicemail — Record the attempt. If eligible, retry in 2–3 business days, up to three attempts total for this pilot.</p><p>Interested or information requested — Note the issue, requested material and agreed next step. Schedule only an agreed callback.</p><p>Booked — Verify the appointment and stop prospecting. Wrong number — Flag for correction. Declined or opted out — Stop outreach as appropriate.</p><p>Note template — Business / contact and role / outcome / current process / pain point / requested action / owner / due date and time zone / contact preferences.</p></div></main><p id="empty" hidden>No matches. Try a shorter keyword.</p><script>
+<small>Before dialing, check call eligibility, opt-outs, replies and bookings in GHL.</small>
+<main>
+<nav><button id="back">← Back</button><button id="home">Opening</button><button id="obj">17 objections</button><button id="support">Call support</button></nav>
+<article><div aria-live="polite"><h2 id="title">Front desk</h2><p id="say">Hi, this is Mark from Altovisio Solutions. Could you point me to the owner or manager who oversees day-to-day operations?</p><p id="hint"></p></div>
+<strong id="prompt">Choose their response</strong><div id="choices"></div>
+<div id="panel" hidden><input type="search" id="query" placeholder="Search objections" aria-label="Search objections"><div id="list"></div></div>
+<noscript>Open this file in a browser with JavaScript enabled to use the call options.</noscript></article>
+<nav><button id="stop">Do not call</button><button id="log">Log outcome guide</button></nav>
+</main>
+<details><summary>Call settings and reset</summary><label>Your callback number<input id="phone" type="tel" autocomplete="off"></label><p>Next lead clears contact details and history. It keeps the service, call type and callback number. This guide does not save to GHL.</p></details>
+<script>
 (function(){
-const get=id=>document.getElementById(id), tabs=[...document.querySelectorAll('nav button')]
-const mode=get('mode'),kind=get('type'),lead=get('lead'),biz=get('biz'),search=get('find'),out=get('main')
-let group=0
 const objections=[
 ['Not interested','Understood. Thanks for your time. Have a good day.','End the pitch. Mark Not interested and stop this calling sequence.'],
 ['Already have a provider','Glad you have support. Is there anything you’d still like to improve, or are you happy with how it works?'],
@@ -70,78 +40,73 @@ const objections=[
 ['Guarantee results?','We can agree on what we’ll build and how we’ll test it. I can’t promise a specific revenue result. Which outcome matters most to you?'],
 ['Where did you get my number?','Let me check the source in our records so I can answer accurately.','Give only the verified source. If unknown, say so and pause outreach pending review.'],
 ['Remove me / Do not call','Understood. I’ll record that now. Thank you for your time.','End the call immediately. Apply the requested DND settings in GHL, stop affected outreach and cancel pending call tasks. No rebuttal.']]
-function content(n,company,email){const at=company?" at "+company:"";
-const hello=(n?'Hi '+n:'Hi')+', this is Mark from Altovisio Solutions. '
-const purpose=email?'I’m following up on an email we sent about responding to new customer inquiries. ':'We help businesses follow up on missed calls and website inquiries. '
-const gate=['Front desk or gatekeeper','Hi, this is Mark from Altovisio Solutions. '+(n?'Could I speak with '+n+' about customer follow-up?':'Who handles follow-up on new customer inquiries'+at+'? Would that be the owner, a manager, or someone else?'),
-'What’s this about? — It’s a sales call. '+purpose+'Could you connect me with the person who handles that?',
-'They offer a transfer — Thank you. '+(n?'I appreciate it.':'May I ask who I’ll be speaking with?'),
-'They’re unavailable — Is there a good time to call back?'+(n?'':' Who should I ask for?'),
-'They can’t share a name — No problem. Is there a general inbox where I can send a short example?',
-'They decline — Understood. Thanks for your time. Have a good day.']
-const direct=['Owner or manager • direct or after transfer',hello+purpose+'Is now a good time for a quick question?',
-'They handle it themselves — Thanks for letting me know. May I ask how you handle inquiries that come in after hours?',
-'If yes — What usually happens when someone contacts you after hours?',
-...(email?['They don’t remember — No problem. I can give you the short version, or we can leave it here.']:[]),
-'Short version — Say someone requests an appointment online after hours. We can send an acknowledgment right away and put the request in your CRM for your team to review in the morning. How do you handle those requests today?',
-'If they decline — Of course. Thanks for your time. Have a good day.']
-const flow=[['Before dialing','Check replies, appointments, opt-outs and call eligibility. Skip anyone who declined. A click can be automated. Never imply they requested a call. Log outcomes in GHL only.'],
-gate,direct,
-['Discovery','Pick one question, then listen. Where does follow-up usually slow down? Who owns the next step? How often does that happen? What have you tried so far?',
-'Reflect back — '+(n?n+', let':'Let')+' me make sure I understood. When [situation] happens, your team has to [task], and that causes [impact]. Did I get that right?'],
-['Match the solution','Missed inquiries — We could test an acknowledgment and assign someone to follow up the next morning. Would that help?',
-'No-shows — We could add reminders and a rescheduling option. What do you send today?',
-'Duplicate work — We could check whether your form can update the CRM directly. Which tools are involved?',
-'Workload — We could separate routine tasks from the ones that need a person. Would help from a virtual assistant make sense for those?'],
-['Book a consultation','Thanks for explaining that'+(n?', '+n:'')+'. Would a free 15-minute call be useful? We could map out [problem] and identify one change worth testing. I have [time A] or [time B] in [time zone]. Does either work?',
-'Verify availability first. Confirm the date, time zone, attendees and email. Check that the appointment appears in GHL before marking it booked.']]
-const support=[gate,['Voicemail',hello+purpose+'If that’s something you’re working on, you can reach me at [number]. Again, that’s [number]. Thanks.'],
-['Log the outcome in GHL','No answer or voicemail — Record the attempt. If eligible, retry in 2–3 business days, up to three attempts total for this pilot.',
-'Interested or information requested — Note the issue, requested material and agreed next step. Schedule only an agreed callback.',
-'Booked — Verify the appointment and stop prospecting. Wrong number — Flag for correction. Declined or opted out — Stop outreach as appropriate.',
-'Note template — Business / contact and role / outcome / current process / pain point / requested action / owner / due date and time zone / contact preferences.']]
-return [...flow,...objections,...support.slice(1)]}
-const cards=Array.from(out.querySelectorAll('.card'))
-function render(){
-get('person').hidden=!mode.selectedIndex
-const n=mode.selectedIndex?lead.value.trim():''
-const rows=content(n,biz.value.trim(),kind.selectedIndex)
-const q=search.value.trim().toLowerCase()
-let count=0
-rows.forEach(([title,...lines],i)=>{
-const card=cards[i]
-const visible=q?[title,...lines].join(' ').toLowerCase().includes(q):group===0?i<6:group===1?i>=6&&i<23:i===1||i>=23
-card.hidden=!visible
-if(!visible)return
-count++
-const ps=card.getElementsByTagName('p')
-while(ps.length>lines.length)card.removeChild(ps[ps.length-1])
-lines.forEach((line,j)=>{
-const p=ps[j]||card.appendChild(document.createElement('p'))
-p.textContent=line
-const k=line.indexOf(' — ')
-if(k>0&&k<45){
-const b=document.createElement('b')
-b.textContent=line.slice(0,k+3)
-p.textContent=''
-p.appendChild(b)
-p.appendChild(document.createTextNode(line.slice(k+3)))
+const data=[
+['General business solutions','day-to-day operations','connect business tools and automate routine work','Which task takes up more of your team’s time than it should?','map that process and find one step we could automate'],
+['AI integration','business technology','use AI to sort inquiries and draft replies for staff review','What messages does your team spend the most time reviewing?','test AI-assisted sorting with a person reviewing the results'],
+['Business automation','daily operations','automate repetitive steps between your business tools','Where does your team have to enter the same information twice?','connect those tools to reduce manual entry'],
+['GoHighLevel setup','CRM setup','set up GoHighLevel pipelines, forms and calendars','How are you tracking new leads today?','set up a pipeline and assign follow-up tasks'],
+['GoHighLevel troubleshooting','GoHighLevel','fix broken GoHighLevel workflows and calendar issues','What’s happening in your account that you didn’t expect?','trace the issue and retest the affected workflow'],
+['Website development','the website','build websites that send inquiries directly to your CRM','What happens after someone submits your website form?','connect the form to your CRM and notify your team'],
+['Lead management','new leads','organize leads and track follow-ups','How do you know which leads still need a call?','create a follow-up queue with an owner for each lead'],
+['Appointment automation','scheduling','automate bookings and reminders','How do customers confirm or change an appointment?','add confirmations and a rescheduling option'],
+['Dental solutions','patient scheduling','help dental teams manage appointment reminders and recalls','How does your team keep track of patients due for a recall?','set up a recall workflow for staff review'],
+['Home services','estimate requests','help contractors track estimate requests and follow up on quotes','When a homeowner asks for an estimate while you’re on a job, what happens next?','acknowledge the request and assign a callback'],
+['Real estate solutions','lead follow-up','help real estate teams track and follow up with prospects','How do you keep track of leads who aren’t ready to move yet?','schedule follow-ups based on each lead’s timeline'],
+['$49.99 starter solutions','business systems','offer starter packages from $49.99 for tasks like basic CRM setup or booking','Which would help more right now, organizing leads or setting up bookings?','check whether that fits a starter package and confirm the price'],
+['7-day free trial','business systems','offer a seven-day free trial for approved requests, with no credit card required','What would you most like to try automating?','review that use case and see whether it qualifies for the trial']]
+const $=id=>document.getElementById(id),topic=$('topic'),mode=$('mode'),kind=$('kind')
+topic.options.length=0
+data.forEach(row=>topic.add(new Option(row[0])))
+let state='gate',history=[]
+function start(){return mode.selectedIndex?'direct':'gate'}
+function go(id){if(state!==id)history.push(state);state=id;draw();document.querySelector('main').scrollIntoView({block:'nearest'})}
+function reset(){history=[];state=start();draw()}
+function back(){state=history.pop()||start();draw()}
+function button(parent,label,id){const b=document.createElement('button');b.textContent=label;b.onclick=id==='back'?back:()=>go(id);$(parent).appendChild(b)}
+function filter(){const q=$('query').value.toLowerCase().trim();$('list').textContent='';objections.forEach((o,i)=>{if(o.join(' ').toLowerCase().includes(q))button('list',o[0],'o'+i)});if(!$('list').children.length)$('list').textContent='No matches. Try another word.'}
+function draw(){
+const n=mode.selectedIndex?$('lead').value.trim():'',c=$('biz').value.trim(),at=c?' at '+c:'',num=$('phone').value.trim()||'[your number]'
+const [,role,offer,question,solution]=data[topic.selectedIndex]
+const intro='Hi'+(n?' '+n:'')+', this is Mark from Altovisio Solutions. ',email=kind.selectedIndex?'I’m following up on an email we sent to your team. ':''
+const end=[['Log outcome','log']],close=[['Interested','book'],['Send information','o7'],['Not interested','o0']]
+const routes={
+gate:['Front desk', 'Hi, this is Mark from Altovisio Solutions. '+(n?'Could I speak with '+n+'?':'Who oversees '+role+at+'? Would that be the owner, a manager, or someone else?'),[['What’s this about?','why'],['They handle it','self'],['They’ll transfer me','transfer'],['Unavailable','away'],['Won’t share a name','private'],['Voicemail','vm']]],
+why:['Reason for calling','It’s a sales call. '+email+'We '+offer+'. Could you connect me with the person who handles that?', [['Transfer','transfer'],['They handle it','self'],['Unavailable','away'],['Just email us','o7'],['Not interested','o0']]],
+transfer:['Transfer',n?'Thank you, I appreciate it.':'Thank you. May I ask who I’ll be speaking with?', [['Connected','direct'],['Voicemail','vm'],['Unavailable','away']],'If you learn their name, choose Name known and enter it above.'],
+private:['Name withheld','No problem. Is there a general inbox where I could send a short introduction?', [['Yes','address'],['No','o0']]],
+away:['Unavailable','When would be a good time to call back?'+(n?'':' And who should I ask for?'),[['Time provided','callback'],['Leave a message','vm'],['Email instead','address'],['Declined','o0']]],
+callback:['Confirm callback','Just to confirm, I’ll call on [day] at [time] [time zone]. Thank you.',end,'Create a callback task in GHL for the agreed time.'],
+direct:['Owner or manager',intro+email+'We '+offer+'. Do you have a moment for one quick question?', [['Yes','ask'],['What do you do?','pitch'],['Busy','o8'],['Wrong person','gate'],['Voicemail','vm'],...(email?[['Don’t recall the email','pitch']]:[])]],
+self:['You have the right person','Thanks for letting me know. '+email+'We '+offer+'. May I ask one quick question?', [['Yes','ask'],['Busy','o8'],['Not interested','o0']]],
+pitch:['Short explanation','We '+offer+'. For example, we could '+solution+'. Would that be relevant to your team?', [['Yes','ask'],['Already covered','o1'],['No','o0']]],
+ask:['Discovery',question,[['They describe a problem','detail'],['Already have a system','o2'],['No issue','o9'],['Want pricing','o4']]],
+detail:['Understand the impact','How often does that happen, and what does your team have to do when it comes up?', [['They explain','match'],['Need more detail','pitch'],['Busy','o8']]],
+match:['Suggest one change','It sounds like [repeat their problem]. We could '+solution+'. Would that help?',close],
+book:['Free consultation','Would you be open to a free 15-minute consultation to look at that together? I have [time A] or [time B] in [time zone]. Would either work?', [['Time selected','confirm'],['Call later','o8'],['Email instead','address'],['Declined','o0']],'Check availability before offering times.'],
+confirm:['Confirm booking','Great, that’s [day and date] at [time] [time zone]. What email should I use for the invitation?',end,'Confirm attendees and verify the booking in GHL before stopping prospecting.'],
+address:['Confirm email','What’s the best email address for that? Would you like me to follow up, or just send the information?', [['Send only','log'],['Callback requested','callback']]],
+vm:['Leave a message',intro+email+'We '+offer+'. If that would be helpful, you can reach me at '+num+'. Again, that’s '+num+'. Thanks.',end,'Set your callback number under Call settings below.'],
+support:['Call support','What do you need?', [['Front desk','gate'],['Decision-maker','direct'],['Voicemail','vm'],['Callback','callback'],['Booking','book'],['Log outcome','log']]],
+obj:['Objections','What did they say?',[]],
+log:['Record in GHL','Record the outcome, contact and role, issue, requested action, owner, due date and time zone. Only schedule agreed callbacks. Verify bookings and stop outreach for opt-outs.',[],'No answer? If eligible, retry in 2–3 business days, up to three attempts total for this pilot. Use Next lead when done.']}
+let row=routes[state]
+if(/^o\d+$/.test(state)){
+const i=Number(state.slice(1)),[title,text,hint]=objections[i]
+row=[title,text,[0,9,15,16].includes(i)?end:i===7?[['Confirm address','address']]:i===8||i===6?[['Time provided','callback'],['End call','log']]:[['They explain','detail'],['Consultation','book'],['End call','log']],hint]}
+const [title,say,options,hint]=row
+$('title').textContent=title;$('say').textContent=say;$('hint').textContent=hint||''
+$('choices').textContent='';$('prompt').hidden=!options.length;$('panel').hidden=state!=='obj'
+options.forEach(([label,id])=>button('choices',label,id))
+if(state==='obj')filter()
+$('back').disabled=!history.length
 }
-})
-})
-const first=n&&group===0?2:1
-out.insertBefore(cards[first],cards[first===1?2:1])
-cards[1].className=first===1?'card open':'card'
-cards[2].className=first===2?'card open':'card'
-get('empty').hidden=count>0
-tabs.forEach((b,i)=>b.setAttribute('aria-pressed',!q&&i===group))
-}
-function show(i){group=i;search.value='';render();window.scrollTo(0,0)}
-tabs.forEach((b,i)=>b.onclick=()=>show(i))
-lead.oninput=biz.oninput=render
-search.oninput=()=>{render();window.scrollTo(0,0)}
-mode.onchange=()=>{if(!mode.selectedIndex)lead.value='';show(0);if(mode.selectedIndex)lead.focus()}
-kind.onchange=()=>show(0)
-get('reset').onclick=()=>{lead.value=biz.value='';mode.selectedIndex=0;show(0);biz.focus()}
-render()
-})();</script></html>
+$('back').onclick=back;$('home').onclick=reset
+for(const id of ['obj','support','log','stop'])$(id).onclick=()=>go(id==='stop'?'o16':id)
+$('query').oninput=filter
+mode.onchange=()=>{$('person').hidden=!mode.selectedIndex;if(!mode.selectedIndex)$('lead').value='';if(['direct','gate'].includes(state))reset();else draw();if(mode.selectedIndex)$('lead').focus()}
+kind.onchange=topic.onchange=draw
+for(const id of ['lead','biz','phone'])$(id).oninput=draw
+$('next').onclick=()=>{mode.selectedIndex=0;$('person').hidden=true;$('lead').value=$('biz').value=$('query').value='';reset();$('biz').focus()}
+reset()
+})()
+</script></html>
